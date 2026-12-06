@@ -1,643 +1,301 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kuis Matematika Ron Warwick</title>
+    <html lang="id"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>Portofolio · Duel di Perbatasan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rye&family=Special+Elite&display=swap" rel="stylesheet">
     <style>
-        /* --- 1. Gaya Dasar dan Latar Belakang (Dark Theme) --- */
-        body {
-            font-family: 'Arial', sans-serif;
-            background-color: #003300; /* HIJAU TUA KEHITAM-HITAMAN */
-            color: #ffffff;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px 0;
-            position: relative;
-        }
+        :root{ --wood:#8b5a2b;
+            --wood2:#5e3a1a;
+        --paper:#f3e2bd;
+        --ink:#3b2412;
+        --gold:#e8b23a;
+        color-scheme:dark;
+        box-sizing:border-box;
+        padding-top:env(safe-area-inset-top,0px);
+        padding-bottom:env(safe-area-inset-bottom,0px)}
 
-        /* Latar Belakang */
-        body::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.2); 
-            background-image: radial-gradient(#38761d 5%, transparent 5%), radial-gradient(#006400 5%, transparent 5%);
-            background-size: 50px 50px;
-            opacity: 0.2;
-            z-index: 0;
-            pointer-events: none;
-        }
-        
-        /* --- 2. Gaya Konten Utama (Responsif Core) --- */
-        .container {
-            width: 95%; 
-            max-width: 750px; 
-            text-align: center;
-            position: relative; 
-            z-index: 10;
-            margin: auto;
-            background-color: #004d00;
-            border-radius: 20px;
-            padding: 30px;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.7);
-        }
+    html{scroll-padding-top:env(safe-area-inset-top,0px)}
+    html,body{margin:0;
+        height:100%;
+        overflow:hidden;
+        background:#1b1030;
+        font-family:'Special Elite',Georgia,serif;color:var(--paper)}
 
-        h1 {
-            color: #ffffff; 
-            font-size: 2.5em;
-            margin-bottom: 5px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-        }
+    canvas{position:fixed;
+        inset:0;
+        width:100%;
+        height:100%;
+        cursor:none;
+        touch-action:none}
 
-        h2 {
-            color: #ffeb3b; 
-            font-size: 1.8em;
-            margin-bottom: 30px;
-            font-weight: bold;
-        }
+    .rye{font-family:'Rye',Georgia,serif}
 
-        /* --- 3. Gaya Aksesoris Matematika (Desktop Only) --- */
-        .accessory {
-            position: absolute;
-            font-size: 50px;
-            opacity: 0.8;
-            z-index: 5;
-            pointer-events: none;
-            font-weight: bold;
-            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
-            transition: all 0.5s; 
-        }
+    #hud{position:fixed;
+        left:0;
+        right:0;
+        top:env(safe-area-inset-top,0px);
+        display:flex;
+        justify-content:space-between;
+        gap:8px;
+        padding:10px 14px;
+        pointer-events:none;
+        font-size:14px;
+        text-shadow:0 2px 0 #000}
 
-        #acc-1 { top: 5%; left: -100px; font-size: 80px; color: #ffeb3b; transform: rotate(-15deg); }
-        #acc-2 { top: 40%; left: -60px; font-size: 70px; color: #4CAF50; transform: rotate(10deg); }
-        #acc-3 {
-            bottom: 5%; left: -50px; font-size: 40px; color: #2196F3;
-            border: 3px solid #2196F3; padding: 5px 10px; border-radius: 10px;
-            background: rgba(255, 255, 255, 0.1);
-        }
-        #acc-4 { top: 10%; right: -100px; font-size: 60px; color: #ffffff; opacity: 0.9; transform: rotate(20deg); }
-        #acc-5 { bottom: 5%; right: -70px; font-size: 80px; color: #388E3C; transform: rotate(-30deg); }
+    #hud b{color:var(--gold)}
 
+    #nav{ position:fixed;
+        left:0;
+        right:0;
+        bottom:env(safe-area-inset-bottom,0px);
+        display:flex;
+        gap:6px;
+        justify-content:center;
+        flex-wrap:wrap;
+        padding:8px;
+        font-size:12px}
 
-        /* --- 4. Halaman Menu Kategori --- */
-        #category-menu {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
+    #nav button{ background:#0006;
+        color:var(--paper);
+        border:1px solid #fff4;
+        border-radius:6px;
+        padding:4px 8px;
+        font:inherit;
+        cursor:pointer}
 
-        .category-card {
-            background-color: #38761d;
-            color: #ffffff;
-            padding: 20px;
-            border-radius: 15px;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-            font-weight: bold;
-        }
+    .ov{ position:fixed;
+        inset:0;
+        display:none;
+        align-items:center;
+        justify-content:center;
+        background:#000a;
+        padding:16px;
+        z-index:5}
 
-        .category-card:hover { transform: translateY(-5px); box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); }
+    .ov.on{display:flex}
 
-        .category-card h3 {
-            font-size: 2.5em;
-            margin: 0 0 10px 0;
-            color: #ccff00;
-        }
+    .card{ background:var(--paper);
+        color:var(--ink);
+        border:6px solid var(--wood2);
+        box-shadow:0 0 0 3px var(--gold),0 20px 50px #000a;
+        border-radius:10px;
+        max-width:640px;
+        width:100%;
+        max-height:85vh;
+        overflow:auto;
+        padding:22px;
+        position:relative}
 
-        .category-card p {
-            font-size: 1.1em;
-            margin: 0;
-            color: #ffffff;
-            opacity: 0.9;
-        }
+    .card h2{font-family:'Rye',serif;
+        margin:0 0 10px;
+        font-size:26px;
+        color:var(--wood2)}
 
-        /* --- Lanjutan Gaya Kuis --- */
-        .quiz-container { display: none; } 
+    .card h1{font-family:'Rye',serif;
+        margin:0;
+        font-size:clamp(28px,7vw,44px);
+        color:var(--wood2);
+        text-align:center}
 
-        .header-info {
-            display: flex;
-            justify-content: space-between;
-            background-color: #000000;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            font-weight: bold;
-        }
-        
-        /* NEW: Display current level */
-        #current-level-display {
-            font-weight: bold;
-            color: #ccff00;
-        }
-
-        .question-box, .answer-box {
-            background-color: #006400;
-            padding: 30px 20px;
-            border-radius: 12px;
-            margin-bottom: 25px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-            color: white;
-        }
-
-        .question-text { margin-bottom: 15px; font-size: 1.2em; }
-
-        #math-question {
-            font-size: 4em;
-            font-weight: 900;
-            color: #ffffff;
-            margin: 0;
-        }
-        
-        #user-answer {
-            width: 90%; 
-            max-width: 250px; 
-            padding: 12px 15px;
-            font-size: 1.6em;
-            text-align: center;
-            border: 2px solid #a3e6a3; 
-            border-radius: 8px;
-            background-color: #f0fff0;
-            color: #003300;
-            margin-top: 10px;
-        }
-
-        #feedback { margin: 20px 0; font-size: 1.3em; font-weight: bold; min-height: 30px; }
-
-        /* Tombol */
-        #next-button, #restart-button, #back-to-menu {
-            background-color: #ccff00;
-            color: #003300;
-            border: none;
-            padding: 10px 35px;
-            font-size: 1.2em;
-            cursor: pointer;
-            border-radius: 5px;
-            font-weight: bold;
-            transition: background-color 0.3s;
-            margin-top: 10px;
-        }
-
-        #next-button:hover, #restart-button:hover, #back-to-menu:hover { background-color: #aae600; }
-
-        /* Gaya untuk feedback */
-        .correct { color: #ccff00; }
-        .wrong { color: #ff6347; }
-
-        /* --- Gaya Halaman Skor --- */
-        #score-summary {
-            background-color: #006400;
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-            display: none; 
-            color: white;
-        }
-        
-        #level-status-message {
-            font-size: 1.5em;
-            margin-bottom: 20px;
-            color: #ccff00;
-        }
-
-        #final-score {
-            font-size: 4em;
-            color: #ccff00;
-            margin: 20px 0;
-        }
-        
-        /* --- Gaya Footer --- */
-        .app-footer {
-            margin-top: 20px; 
-            width: 100%;
-            text-align: center;
-            z-index: 10;
-            color: #ffffff;
-            font-weight: bold;
-        }
-
-        .app-footer a {
-            color: #ccff00;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .app-footer a:hover { text-decoration: underline; }
-
-        /* ================================================= */
-        /* === MEDIA QUERY UNTUK RESPONSIF PADA PERANGKAT KECIL === */
-        /* ================================================= */
-
-        @media (max-width: 650px) {
-            
-             #acc-1, #acc-2, #acc-3, #acc-4, #acc-5 {
-                display: none; 
-            }
-            
-            .container {
-                padding: 15px;
-                width: 98%;
-            }
-
-            h1 { font-size: 1.8em; }
-            h2 { font-size: 1.4em; }
-
-            #category-menu {
-                grid-template-columns: 1fr;
-                gap: 15px;
-            }
-
-            .category-card h3 { font-size: 2em; }
-            
-            #math-question { font-size: 3em; }
-
-            #user-answer { font-size: 1.4em; max-width: 100%; }
-
-            #next-button, #restart-button, #back-to-menu {
-                padding: 10px 20px;
-                font-size: 1.1em;
-            }
-        }
-        /* Akhir Media Query */
-    </style>
-</head>
-<body>
-
-<div class="container">
-    <h1>Kuis Matematika Ron Warwick</h1>
+    .card p{line-height:1.5}
     
-    <div id="acc-1" class="accessory">⚡️</div> 
-    <div id="acc-2" class="accessory">%</div> 
-    <div id="acc-3" class="accessory">A+B</div> 
-    <div id="acc-4" class="accessory">📝</div> 
-    <div id="acc-5" class="accessory">✖️</div> 
+    .btn{display:inline-block;
+        background:var(--wood2);
+        color:var(--paper);
+        border:0;
+        border-radius:8px;
+        padding:10px 18px;
+        font:inherit;
+        font-size:16px;
+        cursor:pointer;
+        text-decoration:none;
+        box-shadow:0 4px 0 #2b1709}
 
-    <div id="category-menu-section">
-        <h2>Pilih Jenis Kuis</h2>
-        <div id="category-menu">
-            <div class="category-card" data-op="addition">
-                <h3>A + B = ?</h3>
-                <p>Penjumlahan</p>
-            </div>
-            <div class="category-card" data-op="subtraction">
-                <h3>A - B = ?</h3>
-                <p>Pengurangan</p>
-            </div>
-            <div class="category-card" data-op="multiplication">
-                <h3>A × B = ?</h3>
-                <p>Perkalian</p>
-            </div>
-            <div class="category-card" data-op="division">
-                <h3>A ÷ B = ?</h3>
-                <p>Pembagian</p>
-            </div>
-            <div class="category-card" data-op="mixed">
-                <h3>A ± B × C ÷ D = ?</h3>
-                <p>Campuran (Tantangan)</p>
-            </div>
-        </div>
-    </div>
+    .btn:active{transform:translateY(3px);
+        box-shadow:none}
 
-    <div id="quiz-section" class="quiz-container">
-        
-        <div class="header-info">
-            <span>Level: <span id="current-level-display">1</span></span>
-            <span>Benar: <span id="current-score-display">0</span></span>
-            <span>Soal: <span id="question-index-display">1</span>/<span id="questions-total">5</span></span>
-        </div>
+    .x{position:absolute;
+        right:10px;
+        top:8px;
+        background:none;
+        border:0;
+        font-size:28px;
+        color:var(--wood2);
+        cursor:pointer}
 
-        <div>
-            <div class="question-box">
-                <div class="question-text">Berapakah Hasil Dari:</div>
-                <div id="math-question">...</div>
-            </div>
+    .it{border-top:2px dashed #8b5a2b66;
+        padding:10px 0}
 
-            <div class="answer-box">
-                <div class="answer-label">Jawaban Anda:</div>
-                <input type="number" id="user-answer" placeholder="Masukkan Jawaban" required>
-                
-                <div id="feedback"></div>
-                <button id="next-button">Jawab</button>
-            </div>
-        </div>
-    </div>
+    .it h3{margin:0 0 4px}.it small{opacity:.7}
 
-    <div id="score-summary">
-        <h2>Level Selesai!</h2>
-        <p id="level-status-message"></p>
-        <p>Akurasi Anda:</p>
-        <div id="final-score"></div>
-        <p>Anda menjawab <span id="correct-count">0</span> dari <span id="questions-total-summary">5</span> soal dengan benar.</p>
-        <button id="restart-button">Coba Lagi Level Ini</button>
-        <button id="back-to-menu">Kembali ke Menu Utama</button>
-    </div>
-</div>
+    .tag{display:inline-block;
+        background:var(--wood);
+        color:var(--paper);
+        border-radius:4px;
+        padding:1px 7px;
+        margin:4px 4px 0 0;
+        font-size:12px}
 
-<footer class="app-footer">
-    <p>
-        📸 Instagram: <a href="https://instagram.com/ronvizenxiio_" target="_blank">ronvizenxiio_</a> | 
-        📧 Kontak: <a href="mailto:roni199107@gmail.com">roni199107@gmail.com</a>
-    </p>
-</footer>
+    .ph{float:left;
+        width:110px;
+        height:110px;
+        border-radius:50%;
+        object-fit:cover;
+        border:4px solid var(--wood2);
+        margin:0 14px 8px 0;
+        background:#d9c08f;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-size:44px}
 
+    .c{text-align:center}
+    
+</style></head><body>
+
+<canvas id="c"></canvas>
+    <div id="hud"><div class="rye">🤠 <span id="nm"></span></div><div>Peluru <b id="am"></b> · Skor <b id="sc">0</b> · Dijelajahi <b id="vs">0/5</b></div></div>
+        <div id="nav"></div>
+    <div class="ov on" id="intro"><div class="card c"><h1 id="t1"></h1><p id="t2"></p>
+    <p>Tembak papan nama untuk membuka isinya.<br>Klik / tap = tembak · R = isi ulang · Esc = tutup panel</p>
+    <button class="btn rye" id="go">Mulai Duel</button></div></div>
+    <div class="ov" id="md"><div class="card"><button class="x" id="cl" aria-label="Tutup">×</button><div id="bd"></div></div></div>
 <script>
-    // Global State
-    let currentScore = 0;
-    let currentQuestionIndex = 0; // 0 sampai (totalSoal - 1)
-    let selectedOperation = 'mixed';
 
-    // Menyimpan Level untuk setiap kategori, default Level 1
-    let categoryLevels = {
-        'addition': 1,
-        'subtraction': 1,
-        'multiplication': 1,
-        'division': 1,
-        'mixed': 1,
-    };
-
-    // Elemen DOM
-    const questionEl = document.getElementById('math-question');
-    const answerInput = document.getElementById('user-answer');
-    const feedbackEl = document.getElementById('feedback');
-    const nextButton = document.getElementById('next-button');
-    const scoreDisplayEl = document.getElementById('current-score-display');
-    const indexDisplayEl = document.getElementById('question-index-display');
-    const totalQuestionsEl = document.getElementById('questions-total');
-    const currentLevelEl = document.getElementById('current-level-display');
-    const finalScoreEl = document.getElementById('final-score');
-    const scoreSummaryEl = document.getElementById('score-summary');
-    const restartButton = document.getElementById('restart-button');
-    const correctCountEl = document.getElementById('correct-count'); 
-    const totalQuestionsSummaryEl = document.getElementById('questions-total-summary');
-    const backToMenuButton = document.getElementById('back-to-menu');
-    const categoryMenuSection = document.getElementById('category-menu-section');
-    const quizSection = document.getElementById('quiz-section');
-    const categoryCards = document.querySelectorAll('.category-card');
-    const levelStatusMessageEl = document.getElementById('level-status-message');
+const D={
+ name:"RONI SAMUDRA", tagline:"UI/UX DESIGNER · DATA ANALIS · PENULIS · PEMBUAT KONTEN · SOFTWARE ENGINEER",
+ about:"Halo! Saya Roni Samudra. Saya adalah seorang Mahasiswa Sistem Informasi di Universitas Hamzanwadi, saya sangat senang mempelajari hal-hal baru (terutama dalam bidang teknologi informasi), menjelajahi alam, menulis puisi, dan masih banyak lagi.",
+ skills:["Penulis","Data Analis","Generalis IT","Desain UI/UX","Basis Data"],
+ projects:[
+  {t:"Projek 1",d:"Deskripsi singkat projek, tujuan, dan peran kamu.",tags:["DESAIN UI/UX"],link:"https://github.com/username/projek-1"},
+  {t:"Projek 2",d:"Deskripsi singkat projek kedua.",tags:["Java","NetBeans"],link:""},
+  {t:"Projek 3",d:"Deskripsi singkat projek ketiga.",tags:["WEB"],link:""}],
+ acts:[
+  {t:"Koordinasi Santri Lombok Tengah",date:"2024",d:"Pelantikan anggota baru."},
+  {t:"Lomba / Pelatihan / Seminar",date:"2025",d:"Ceritakan singkat pencapaianmu."}],
+ tasks:[
+  {t:"UTS Take Home: SELECT ke JTable di JFrame",date:"2026",d:"Menampilkan hasil operasi SELECT dari database ke dalam tabel (JTable) pada JFrame, dikerjakan di Apache NetBeans.",tags:["Java","NetBeans","JTable","Database"],link:""},
+  {t:"Judul Tugas Lain",date:"2025",d:"Mata kuliah, deskripsi singkat, dan hasilnya.",tags:["Mata Kuliah"],link:""}],
+ photo:"foto.jp",
+ youtube:"https://www.youtube.com/@rsamudra07",
+ instagram:["https://www.instagram.com/rvizenxiio"]
+};
 
 
-    // --- FUNGSI SUARA (TEXT-TO-SPEECH) ---
-    function speak(text) {
-        if ('speechSynthesis' in window) {
-            window.speechSynthesis.cancel();
-            const utterance = new SpeechSynthesisUtterance(text);
-            utterance.lang = 'id-ID'; 
-            
-            const voices = window.speechSynthesis.getVoices();
-            const indonesianVoice = voices.find(voice => voice.lang === 'id-ID');
-            if (indonesianVoice) {
-                utterance.voice = indonesianVoice;
-            }
+const T=[{k:'about',l:'TENTANG',i:'🤠'},{k:'projects',l:'PROJEK',i:'💼'},{k:'acts',l:'KEGIATAN',i:'⭐'},{k:'tasks',l:'TUGAS',i:'📚'},{k:'yt',l:'YOUTUBE',i:'▶️'},{k:'ig',l:'INSTAGRAM',i:'📷'}];
+const $=id=>document.getElementById(id);
+$('nm').textContent=D.name;$('t1').textContent=D.name;$('t2').textContent=D.tagline;
+const cv=$('c'),x=cv.getContext('2d');
+let W,H,G,dpr,mx=innerWidth/2,my=innerHeight/2,ammo=6,rel=false,score=0,shake=0,flash=0,open=false,started=false,tt=0;
+const holes=[],parts=[];let tw={x:-60,y:0,r:20,v:90,a:0};
+function rs(){dpr=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);G=H*.7}
+addEventListener('resize',rs);rs();
+function hud(){$('am').textContent=rel?'isi ulang…':'●'.repeat(ammo)+'○'.repeat(6-ammo);$('sc').textContent=score;$('vs').textContent=T.filter(t=>t.vis).length+'/'+T.length}
+let ac;function snd(f){ac=ac||new AudioContext();const n=ac.sampleRate*.3,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);const s=ac.createBufferSource();s.buffer=b;const l=ac.createBiquadFilter();l.type='lowpass';l.frequency.value=f||1300;s.connect(l).connect(ac.destination);s.start()}
+const sw=()=>Math.min(140,W/(T.length+.3)),tx=i=>W*(i+.5)/T.length,sy=()=>G-sw()*1.1;
+function shoot(px,py){
+ if(open||!started)return;
+ if(rel||ammo<=0){snd(5000);return}
+ ammo--;snd();shake=9;flash=1;rcs[sd]=1;sd^=1;holes.push({x:px,y:py});if(holes.length>60)holes.shift();
+ T.forEach((t,i)=>{if(Math.abs(px-tx(i))<sw()/2&&py>sy()&&py<sy()+sw()*.62){t.hit=1;t.vis=true;boom(px,py,'#8b5a2b',16);setTimeout(()=>show(t.k),380)}});
+ if(Math.hypot(px-tw.x,py-tw.y)<tw.r+6){score++;boom(tw.x,tw.y,'#b08a4a',18);tw.x=-80}
+ if(ammo<=0){rel=true;setTimeout(()=>{ammo=6;rel=false;hud()},1100)}
+ hud()}
+function boom(px,py,c,n){for(let i=0;i<n;i++)parts.push({x:px,y:py,vx:(Math.random()-.5)*300,vy:-Math.random()*260,l:1,c})}
+cv.addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+cv.addEventListener('pointerdown',e=>{mx=e.clientX;my=e.clientY;shoot(mx,my)});
+addEventListener('keydown',e=>{if(e.key==='Escape')hide();if(e.key.toLowerCase()==='r'&&!rel&&ammo<6){rel=true;hud();setTimeout(()=>{ammo=6;rel=false;hud()},900)}});
+function show(k){
+ const L=(u,n,ic)=>u?`<a class="btn" href="${u}" target="_blank" rel="noopener">${ic} ${n}</a>`:'';
+ const H={
+  about:`<h2>🤠 Tentang Saya</h2>${D.photo?`<img class="ph" src="${D.photo}" alt="Foto ${D.name}">`:'<div class="ph">🤠</div>'}<p>${D.about}</p><div style="clear:both"></div>${D.skills.map(s=>`<span class="tag">${s}</span>`).join('')}`,
+  projects:`<h2>💼 Projek</h2>${D.projects.map(p=>`<div class="it"><h3>${p.t}</h3><p>${p.d}</p>${p.tags.map(s=>`<span class="tag">${s}</span>`).join('')}<div style="margin-top:8px">${L(p.link,'Lihat projek','🔗')}</div></div>`).join('')}`,
+  acts:`<h2>⭐ Kegiatan</h2>${D.acts.map(a=>`<div class="it"><h3>${a.t} <small>· ${a.date}</small></h3><p>${a.d}</p></div>`).join('')}`,
+  tasks:`<h2>📚 Tugas Kuliah</h2>${D.tasks.map(p=>`<div class="it"><h3>${p.t} <small>· ${p.date}</small></h3><p>${p.d}</p>${p.tags.map(s=>`<span class="tag">${s}</span>`).join('')}<div style="margin-top:8px">${L(p.link,'Lihat tugas','🔗')}</div></div>`).join('')}`,
+  yt:`<h2>▶️ YouTube</h2><p>Tonton video dan dokumentasi karya saya.</p>${L(D.youtube,'Buka YouTube','▶️')}`,
+  ig:`<h2>📷 Instagram</h2><p>Ikuti keseharian dan kegiatan saya.</p>${L(D.instagram,'Buka Instagram','📷')}`};
+ $('bd').innerHTML=H[k];$('md').classList.add('on');open=true;
+ const t=T.find(t=>t.k===k);if(t){t.vis=true;hud()}}
+function hide(){$('md').classList.remove('on');open=false}
+$('cl').onclick=hide;$('md').onclick=e=>{if(e.target.id==='md')hide()};
+$('go').onclick=()=>{$('intro').classList.remove('on');started=true;snd(800);hud()};
+$('nav').innerHTML='Lewati permainan: '+T.map(t=>`<button data-k="${t.k}">${t.l}</button>`).join('');
+$('nav').onclick=e=>{const k=e.target.dataset.k;if(k)show(k)};
 
-            window.speechSynthesis.speak(utterance);
-        }
-    }
-
-    // --- FUNGSI GENERATOR SOAL DENGAN SKALA KESULITAN & LEVEL ---
-    function generateQuestion(operation, difficultyIndex) {
-        // difficultyIndex: 0 hingga 4 (progres dalam 5 soal)
-        const currentLevel = categoryLevels[operation];
-        const randomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
-        
-        let baseMaxVal;
-        
-        // 1. Tentukan kesulitan dasar berdasarkan progres 5 soal (difficultyIndex 0-4)
-        if (difficultyIndex === 0) baseMaxVal = 10;
-        else if (difficultyIndex === 1) baseMaxVal = 20;
-        else if (difficultyIndex === 2) baseMaxVal = 40;
-        else if (difficultyIndex === 3) baseMaxVal = 60;
-        else baseMaxVal = 100;
-
-        // 2. Skalakan kesulitan berdasarkan Level (currentLevel)
-        // Level 1: maxVal = baseMaxVal * 1
-        // Level 2: maxVal = baseMaxVal * 2
-        // Level 3: maxVal = baseMaxVal * 3, dst.
-        let maxVal = Math.floor(baseMaxVal * currentLevel);
-        if (maxVal < 10) maxVal = 10; // Mencegah nilai minimum terlalu rendah
-
-        let numA = randomInt(1, maxVal);
-        let numB = randomInt(1, maxVal);
-        let questionString;
-        let correctAnswer;
-
-        switch (operation) {
-            case 'addition':
-                questionString = `${numA} + ${numB}`;
-                correctAnswer = numA + numB;
-                break;
-            case 'subtraction':
-                const subA = Math.max(numA, numB);
-                const subB = Math.min(numA, numB);
-                questionString = `${subA} - ${subB}`;
-                correctAnswer = subA - subB;
-                break;
-            case 'multiplication':
-                // Jaga salah satu faktor di bawah 20 agar tidak terlalu gila di level awal
-                const maxMultFactor = (currentLevel > 1) ? 20 : 15;
-                const multA = randomInt(1, maxMultFactor);
-                const multB = randomInt(1, Math.min(30, maxVal));
-                
-                questionString = `${multA} × ${multB}`;
-                correctAnswer = multA * multB;
-                break;
-            case 'division':
-                // Pembagian: Pastikan hasilnya bilangan bulat
-                const result = randomInt(2, Math.min(20, maxVal));
-                const divisor = randomInt(2, Math.min(15, maxVal)); 
-                const dividend = result * divisor;
-
-                questionString = `${dividend} ÷ ${divisor}`;
-                correctAnswer = result;
-                break;
-            case 'mixed':
-            default:
-                // Soal mixed dibuat lebih kompleks di Level > 1
-                if (currentLevel === 1) {
-                    // Penjumlahan/Pengurangan sederhana 3 angka (Maks 150)
-                    const numC = randomInt(1, 30);
-                    let resultOp = numA + numB - numC;
-                    
-                    if (resultOp <= 0) return generateQuestion(operation, difficultyIndex); 
-                    questionString = `${numA} + ${numB} - ${numC}`;
-                    correctAnswer = resultOp;
-
-                } else {
-                    // Operasi Campuran (Perkalian/Pembagian + Penjumlahan/Pengurangan)
-                    const factorA = randomInt(2, 10 + currentLevel * 2);
-                    const factorB = randomInt(2, 10 + currentLevel * 2);
-                    const factorC = randomInt(1, 50 * currentLevel);
-                    
-                    if (Math.random() > 0.5) {
-                        // A * B + C
-                        questionString = `${factorA} × ${factorB} + ${factorC}`;
-                        correctAnswer = (factorA * factorB) + factorC;
-                    } else {
-                        // A - (B * C) - pastikan hasilnya positif
-                        const prod = factorB * factorC;
-                        if (factorA < prod) {
-                            // C * B - A
-                            questionString = `${prod} - ${factorA}`;
-                            correctAnswer = prod - factorA;
-                        } else {
-                            // A - B * C
-                             questionString = `${factorA} - ${factorB} × ${factorC}`;
-                            correctAnswer = factorA - (factorB * factorC);
-                        }
-                    }
-                }
-                break;
-        }
-
-        if (Number.isInteger(correctAnswer) && correctAnswer >= 0) {
-            return { question: questionString, answer: correctAnswer };
-        } else {
-            // Rekursi jika hasil negatif/tidak valid
-            return generateQuestion(operation, difficultyIndex);
-        }
-    }
-
-    // --- FUNGSI ALUR PERMAINAN ---
-    function loadNewQuestion() {
-        const questionsTotal = categoryLevels[selectedOperation] * 5;
-
-        if (currentQuestionIndex >= questionsTotal) {
-            showScoreScreen();
-            return;
-        }
-
-        // Difficulty Index dihitung berdasarkan urutan soal dalam blok 5
-        const difficultyIndex = currentQuestionIndex % 5; 
-        
-        currentQuestion = generateQuestion(selectedOperation, difficultyIndex); 
-        
-        questionEl.textContent = currentQuestion.question;
-        answerInput.value = ''; 
-        feedbackEl.textContent = ''; 
-        feedbackEl.className = '';
-        nextButton.textContent = 'Jawab';
-        isAnswered = false;
-        answerInput.disabled = false; 
-        
-        currentLevelEl.textContent = categoryLevels[selectedOperation];
-        totalQuestionsEl.textContent = questionsTotal;
-        indexDisplayEl.textContent = currentQuestionIndex + 1; 
-
-        answerInput.focus();
-    }
-
-    function checkAnswer() {
-        if (isAnswered) return;
-
-        const userAnswer = parseInt(answerInput.value);
-        
-        if (isNaN(userAnswer)) {
-            feedbackEl.textContent = 'Mohon masukkan angka.';
-            feedbackEl.className = 'wrong';
-            return;
-        }
-
-        if (userAnswer === currentQuestion.answer) {
-            feedbackEl.textContent = '🎉 Jawaban Anda Benar!';
-            feedbackEl.className = 'correct';
-            speak('Benar'); 
-            currentScore++;
-        } else {
-            feedbackEl.textContent = `❌ Maaf Jawaban Anda Salah. Jawaban yang benar adalah ${currentQuestion.answer}.`;
-            feedbackEl.className = 'wrong';
-            speak('Salah'); 
-        }
-
-        isAnswered = true;
-        nextButton.textContent = 'Selanjutnya';
-        answerInput.disabled = true; 
-        scoreDisplayEl.textContent = currentScore;
-        
-        currentQuestionIndex++;
-    }
-
-    function showScoreScreen() {
-        quizSection.style.display = 'none';
-        
-        const questionsTotal = categoryLevels[selectedOperation] * 5;
-        const percentage = Math.round((currentScore / questionsTotal) * 100);
-        const requiredScore = Math.ceil(questionsTotal * 0.7); // Target 70% Benar
-
-        finalScoreEl.textContent = `${percentage}%`;
-        correctCountEl.textContent = currentScore;
-        totalQuestionsSummaryEl.textContent = questionsTotal;
-        scoreSummaryEl.style.display = 'block';
-
-        if (currentScore >= requiredScore) {
-            // Lolos! Naik Level
-            categoryLevels[selectedOperation]++;
-            levelStatusMessageEl.textContent = `SELAMAT! Anda Lolos ke Level ${categoryLevels[selectedOperation]}!`;
-            restartButton.textContent = 'Mulai Level Berikutnya';
-        } else {
-            // Gagal. Ulangi Level.
-            const currentLevel = categoryLevels[selectedOperation];
-            levelStatusMessageEl.textContent = `Anda Belum Lolos Level ${currentLevel}. (Target Benar: ${requiredScore} soal).`;
-            restartButton.textContent = 'Coba Lagi Level Ini';
-        }
-    }
-
-    function initializeGame() {
-        currentScore = 0;
-        currentQuestionIndex = 0;
-        isAnswered = false;
-
-        categoryMenuSection.style.display = 'none';
-        scoreSummaryEl.style.display = 'none';
-        quizSection.style.display = 'block'; 
-        
-        loadNewQuestion();
-        scoreDisplayEl.textContent = currentScore;
-    }
-
-    function showMenu() {
-        currentQuestionIndex = 0;
-        categoryMenuSection.style.display = 'grid';
-        quizSection.style.display = 'none';
-        scoreSummaryEl.style.display = 'none';
-    }
-
-    function handleNextAction() {
-        if (isAnswered) {
-            loadNewQuestion();
-        } else {
-            checkAnswer();
-        }
-    }
+function cactus(cx,h,s){x.strokeStyle='#2f5d34';
+                        x.lineCap='round';
+                        x.lineWidth=s;
+                        x.beginPath();
+                        x.moveTo(cx,G+4);
+                        x.lineTo(cx,G-h);
+                        x.moveTo(cx,G-h*.45);
+                        x.lineTo(cx-s*1.6,G-h*.45);
+                        x.lineTo(cx-s*1.6,G-h*.75);
+                        x.moveTo(cx,G-h*.6);
+                        x.lineTo(cx+s*1.6,G-h*.6);
+                        x.lineTo(cx+s*1.6,G-h*.85);
+                        x.stroke()}
     
-    // --- EVENT LISTENERS ---
-    nextButton.addEventListener('click', handleNextAction);
-    restartButton.addEventListener('click', initializeGame); // Tombol restart selalu memanggil initializeGame
-    backToMenuButton.addEventListener('click', showMenu);
+function scene(){
+ let g=x.createLinearGradient(0,0,0,G);g.addColorStop(0,'#1b1030');g.addColorStop(.55,'#c8453f');g.addColorStop(1,'#f4a94e');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.fillStyle='#ffe6a8';x.beginPath();x.arc(W*.5,G-H*.08,Math.min(W,H)*.1,0,7);x.fill();
+ for(let L=0;L<2;L++){x.fillStyle=L?'#6b2a3a':'#4a1f3d';x.beginPath();x.moveTo(0,G);for(let i=0;i<=W;i+=8){const n=Math.sin(i*.004+L*2+1)+Math.sin(i*.011+L)*.6;x.lineTo(i,G-H*(.05+Math.max(0,Math.round(n*2)/2)*.07*(L?.8:1.3)))}x.lineTo(W,G);x.fill()}
+ g=x.createLinearGradient(0,G,0,H);g.addColorStop(0,'#c98f4e');g.addColorStop(1,'#6e4524');x.fillStyle=g;x.fillRect(0,G,W,H-G);
+ cactus(W*.04,H*.2,10);cactus(W*.97,H*.17,9);cactus(W*.5,H*.07,5)}
     
-    answerInput.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') {
-            handleNextAction();
-        }
-    });
-
-    categoryCards.forEach(card => {
-        card.addEventListener('click', function() {
-            selectedOperation = this.getAttribute('data-op');
-            initializeGame();
-        });
-    });
-
-    // Inisialisasi awal
-    window.onload = showMenu;
-</script>
-
-</body>
-</html>
+function sign(t,i){
+ const w=sw(),h=w*.62,cx=tx(i),top=sy(),a=Math.sin(tt*1.4+i)*.04+(t.hit||0)*Math.sin(tt*40)*.12;
+ x.fillStyle='#4a2c14';x.fillRect(cx-4,top,8,G-top+6);
+ x.save();x.translate(cx,top);x.rotate(a);
+ x.fillStyle=t.hit>.5?'#ffd27a':'#8b5a2b';x.strokeStyle='#3b2412';x.lineWidth=4;x.beginPath();x.roundRect(-w/2,0,w,h,6);x.fill();x.stroke();
+ x.strokeStyle='#5e3a1a';x.lineWidth=1.5;for(let k=1;k<4;k++){x.beginPath();x.moveTo(-w/2+4,h*k/4);x.lineTo(w/2-4,h*k/4);x.stroke()}
+ x.textAlign='center';x.font=`${w*.26}px serif`;x.fillStyle='#000';x.fillText(t.i,0,h*.48);
+ x.font=`${Math.max(8,w*.115)}px Rye,serif`;x.fillStyle='#f3e2bd';x.fillText(t.l,0,h*.85);
+ if(t.vis){x.font=`${w*.2}px serif`;x.fillText('⭐',w/2-6,-4)}
+ x.restore();if(t.hit)t.hit=Math.max(0,t.hit-.02)}
+let rcs=[0,0],sd=0,U=10;
+    
+function arm(sx,sy,r){
+ const u=U;let a=Math.atan2(my-sy,mx-sx);
+ if(a>-.15&&a<=Math.PI/2)a=-.15;else if(a>Math.PI/2||a<-Math.PI+.15)a=-Math.PI+.15;
+ x.save();x.translate(sx,sy);x.rotate(a);if(Math.cos(a)<0)x.scale(1,-1);
+ const L=(7-r*1.2)*u;
+ x.strokeStyle='#a63d2f';x.lineCap='round';x.lineWidth=2*u;x.beginPath();x.moveTo(0,0);x.lineTo(L,0);x.stroke();
+ x.fillStyle='#e0a982';x.beginPath();x.arc(L,0,1.1*u,0,7);x.fill();
+ 
+ x.fillStyle='#7a4a24';x.beginPath();x.moveTo(L-.3*u,.2*u);x.lineTo(L+.7*u,.2*u);x.lineTo(L+.3*u,2.6*u);x.lineTo(L-1*u,2.9*u);x.lineTo(L-.8*u,1.2*u);x.closePath();x.fill();
+ x.fillStyle='#4b5058';x.fillRect(L-.3*u,-.9*u,2.5*u,1.3*u);x.fillRect(L-.7*u,-1.4*u,.8*u,1*u);
+ x.fillStyle='#aab1ba';x.fillRect(L+.7*u,-1.1*u,1.5*u,1.6*u);x.fillStyle='#5a6068';for(let k=1;k<4;k++)x.fillRect(L+.7*u+k*.37*u,-1.1*u,.1*u,1.6*u);
+ x.fillStyle='#8d949c';x.fillRect(L+2.2*u,-.8*u,4.6*u,.8*u);
+ x.fillStyle='#333';x.fillRect(L+2.2*u,.1*u,3.7*u,.45*u);x.fillRect(L+5.9*u,0,.5*u,.65*u);x.fillRect(L+6.4*u,-1.1*u,.35*u,.35*u);
+ x.strokeStyle='#c9a227';x.lineWidth=.25*u;x.beginPath();x.arc(L+.6*u,.5*u,.8*u,0,Math.PI);x.stroke();
+ if(r>.55){x.fillStyle='#ffd24a';x.beginPath();x.arc(L+7.6*u,-.4*u,2*u*r,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(L+7.3*u,-.4*u,u,0,7);x.fill()}
+ x.restore()}
+    
+function cowboy(){
+ const u=Math.min(H*.011,W*.02,12),cx=W/2,by=H-52;U=u;
+ rcs=rcs.map(v=>Math.max(0,v-.07));
+ x.fillStyle='#2c3e63';x.fillRect(cx-4*u,by-9*u,3.6*u,9*u);x.fillRect(cx+.4*u,by-9*u,3.6*u,9*u);
+ x.fillStyle='#2a1a10';x.fillRect(cx-4.4*u,by-1.6*u,4*u,1.8*u);x.fillRect(cx+.4*u,by-1.6*u,4*u,1.8*u);
+ x.fillStyle='#a63d2f';x.beginPath();x.roundRect(cx-4.5*u,by-18*u,9*u,10*u,u);x.fill();
+ x.fillStyle='#6b4423';x.fillRect(cx-4.5*u,by-18*u,2*u,10*u);x.fillRect(cx+2.5*u,by-18*u,2*u,10*u);
+ x.fillStyle='#e0a982';x.beginPath();x.arc(cx,by-21*u,2.7*u,0,7);x.fill();
+ x.fillStyle='#c0392b';x.fillRect(cx-2.7*u,by-19.4*u,5.4*u,1.8*u);
+ x.fillStyle='#6b4423';x.beginPath();x.ellipse(cx,by-23.3*u,5.2*u,.9*u,0,0,7);x.fill();x.beginPath();x.roundRect(cx-2.6*u,by-27.5*u,5.2*u,4.6*u,u);x.fill();
+ x.fillStyle='#3b2412';x.fillRect(cx-2.6*u,by-24.6*u,5.2*u,.8*u);
+ arm(cx-3.2*u,by-17*u,rcs[0]);arm(cx+3.2*u,by-17*u,rcs[1])}
+let last=0;
+    
+function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;tt+=dt;
+ x.save();if(shake>0){x.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.85}
+ scene();T.forEach(sign);
+ holes.forEach(h=>{x.fillStyle='#000c';x.beginPath();x.arc(h.x,h.y,3.5,0,7);x.fill();x.strokeStyle='#0006';x.beginPath();x.arc(h.x,h.y,6,0,7);x.stroke()});
+ tw.x+=tw.v*dt;tw.a+=dt*6;if(tw.x>W+60){tw.x=-60;tw.v=70+Math.random()*90}tw.y=G+H*.1+Math.sin(tw.x*.03)*-6;
+ x.save();x.translate(tw.x,tw.y);x.rotate(tw.a);x.strokeStyle='#8a6a35';x.lineWidth=2;for(let k=0;k<8;k++){x.beginPath();x.ellipse(0,0,tw.r,tw.r*(.3+k*.1),k,0,7);x.stroke()}x.restore();
+ cowboy();for(let i=parts.length;i--;){const p=parts[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=700*dt;p.l-=dt*1.4;if(p.l<=0){parts.splice(i,1);continue}x.fillStyle=p.c;x.globalAlpha=p.l;x.fillRect(p.x,p.y,5,5)}x.globalAlpha=1;
+ if(flash>0){x.fillStyle=`rgba(255,220,140,${flash*.25})`;x.fillRect(0,0,W,H);flash-=.15}
+ x.restore();
+ if(started){x.strokeStyle=rel?'#ff6a4d':'#fff';x.lineWidth=2;x.beginPath();x.arc(mx,my,16,0,7);x.moveTo(mx-24,my);x.lineTo(mx-8,my);x.moveTo(mx+8,my);x.lineTo(mx+24,my);x.moveTo(mx,my-24);x.lineTo(mx,my-8);x.moveTo(mx,my+8);x.lineTo(mx,my+24);x.stroke()}
+ requestAnimationFrame(loop)}
+hud();requestAnimationFrame(loop);
+</script></body></html>
